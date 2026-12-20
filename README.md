@@ -35,7 +35,7 @@
 ### Bar & Launcher
 | App    | Role                       | Source  |
 |--------|----------------------------|---------|
-| Waybar | Status bar (floating pill) | `AUR` (`waybar-git`) |
+| Waybar | Status bar (floating pill) | `extra` |
 | Rofi   | App launcher               | `extra` |
 
 ### Terminal
@@ -105,14 +105,14 @@
 
 ```bash
 # Official repos
-sudo pacman -S hyprland hyprpaper hypridle hyprlock hyprpolkitagent \
+sudo pacman -S hyprland waybar hyprpaper hypridle hyprlock hyprpolkitagent \
                xdg-desktop-portal-hyprland rofi kitty swaync fastfetch \
                btop playerctl gsimplecal starship thunar wireplumber wob \
                hyprshot brightnessctl wl-clipboard cliphist \
                ttf-jetbrains-mono-nerd spotify
 
 # AUR
-yay -S wlogout ttf-geist-mono waybar-git
+yay -S wlogout ttf-geist-mono
 
 # Spicetify
 curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
@@ -182,13 +182,13 @@ cd teal_wallpaper/dotfiles
 ### 2. Install dependencies
 
 ```bash
-sudo pacman -S hyprland hyprpaper hypridle hyprlock hyprpolkitagent \
+sudo pacman -S hyprland waybar hyprpaper hypridle hyprlock hyprpolkitagent \
                xdg-desktop-portal-hyprland rofi kitty swaync fastfetch \
                btop playerctl gsimplecal starship thunar wireplumber wob \
                hyprshot brightnessctl wl-clipboard cliphist \
                ttf-jetbrains-mono-nerd spotify
 
-yay -S wlogout ttf-geist-mono waybar-git
+yay -S wlogout ttf-geist-mono
 
 # Spicetify
 curl -fsSL https://raw.githubusercontent.com/spicetify/cli/main/install.sh | sh
@@ -340,7 +340,7 @@ The script automatically relinks all symlinks, changes the wallpaper and restart
 - `SUPER + SHIFT + B` reloads Waybar in place (`SIGUSR2`), or starts it if it isn't running. After upgrading waybar itself, `pkill -x waybar` first so the new binary starts
 - Any `hyprctl dispatch` in other configs (hypridle, wlogout) must use Lua syntax, e.g. `hyprctl dispatch 'hl.dsp.dpms({ action = "off" })'`; the old `hyprctl dispatch dpms off` form is rejected
 - The power menu has no Hibernate button: this laptop only has zram swap, so there is nowhere to write the hibernation image
-- Waybar must be **`waybar-git`** until a release newer than 0.15.0: 0.15.0 sends legacy dispatch commands that Hyprland's Lua IPC rejects, so clicking workspace numbers silently does nothing ([Waybar#5008](https://github.com/Alexays/Waybar/issues/5008)). Switch back to `waybar` from `extra` once a fixed release ships
+- Waybar must be **0.16.0 or newer** (`waybar` from `extra`): 0.15.0 sends legacy dispatch commands that Hyprland's Lua IPC rejects, so clicking workspace numbers silently does nothing ([Waybar#5008](https://github.com/Alexays/Waybar/issues/5008))
 - Validate changes with `Hyprland --verify-config -c ~/.config/hypr/hyprland.lua`
 - The Obsidian git-sync watcher (`~/.local/bin/obsidian-watch.sh`) is not in the repo; it only starts if that file exists
 - Spicetify theme is **not symlinked** — copy it manually after cloning (see step 7)
